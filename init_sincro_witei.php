@@ -14,7 +14,8 @@ include '/var/www/clients/client4/web7/web/wp-config.php';
 
 ini_set('max_execution_time', 1200);
 
-$xml = simplexml_load_file('https://witei.com/pro/interconnection/web/312e63cb307e4371/');
+//$xml = simplexml_load_file('https://witei.com/pro/interconnection/web/312e63cb307e4371/');
+$xml = simplexml_load_file('https://witei.com/pro/interconnection/xml/312e63cb307e4371/');
 
 if (count($xml) > 0) {
     $my_posts = get_posts(array('post_type' => 'property', 'numberposts' => 100000));
@@ -42,7 +43,7 @@ foreach ($xml->property as $property) {
 
     $rd_query = new WP_Query($rd_args);
 
-    echo '<br/>' . $property->title . '<br/>';
+    //echo '<br/>' . $property->title . '<br/>';
     $postarr = array(
         'ID' => ($rd_query->post->ID > 0) ? $rd_query->post->ID : '0',
         'post_author' => '1',
@@ -133,10 +134,10 @@ foreach ($xml->property as $property) {
         // $filename should be the path to a file in the upload directory.
         $filename = '/var/www/clients/client4/web7/web/wp-content/uploads/witei/' . basename($image->url);
 
-        echo $key . ' => ' . $image->url . ' <b>Existe:</b> ' . file_exists($filename) . '<br/>';
+        //echo $key . ' => ' . $image->url . ' <b>Existe:</b> ' . file_exists($filename) . '<br/>';
         if (!file_exists($filename)) {
 
-            echo $key . ' => ' . $image->url . '<br/>';
+            //echo $key . ' => ' . $image->url . '<br/>';
 
             file_put_contents($filename, fopen($image->url, 'r'));
 
